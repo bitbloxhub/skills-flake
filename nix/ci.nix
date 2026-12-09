@@ -67,11 +67,11 @@
               {
                 name = "Install and run oranc";
                 run = ''
-                  nix build github:linyinfeng/oranc/main \
+                  ORANC_OUT=$(nix build github:linyinfeng/oranc/main \
+                    --no-link --print-out-paths \
                     --extra-substituters "https://linyinfeng.cachix.org" \
-                    --extra-trusted-public-keys "linyinfeng.cachix.org-1:sPYQXcNrnCf7Vr7T0YmjXz5dMZ7aOKG3EqLja0xr9MM="
-                  ./result/bin/oranc server --listen "127.0.0.1:9999" --repository-parts 3 &
-                  rm result
+                    --extra-trusted-public-keys "linyinfeng.cachix.org-1:sPYQXcNrnCf7Vr7T0YmjXz5dMZ7aOKG3EqLja0xr9MM=")
+                  "$ORANC_OUT/bin/oranc" server --listen "127.0.0.1:9999" --repository-parts 3 &
                 '';
               }
               {
